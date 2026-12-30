@@ -5,7 +5,7 @@ export const decode = (encodedPass: string) => {
   let str = "";
   const e = bigInt(PRIVATE_KEY);
 
-  const numArr: number[] = encodedPass.split(" ").map((item) => parseInt(item));
+  const numArr: string[] = encodedPass.split(" ");
 
   for (const n of numArr) {
     const decoded = bigInt(n).modPow(e, PUBLIC_KEY);
